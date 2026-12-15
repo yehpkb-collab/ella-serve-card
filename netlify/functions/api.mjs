@@ -9,6 +9,7 @@ const LOCK_MS = 24 * 60 * 60 * 1000;
 const sha = (s) => createHash("sha256").update(s).digest("hex");
 const json = (o, status = 200) =>
   new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+const mkey = (v) => str(v, 40).replace(/[^a-zA-Z0-9_-]/g, "") || "general";
 const str = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n);
 
 function cleanPlayer(p) {
@@ -83,7 +84,34 @@ export function makeHandler(getStoreFn) {
     }
     if (op === "delete") {
       const id = str(body.id, 40).replace(/[^a-zA-Z0-9_-]/g, "");
-      if (id) await store.delete("m/" + id);
+      if (id) {
+        await store.delete("m/" + id);
+        const { blobs } = await store.list({ prefix: "c/" + id + "/" });
+        await Promise.all(blobs.map((b) => store.delete(b.key)));
+      }
+      return json({ ok: true });
+    }
+    if (op === "listcards") {
+      const mk = mkey(body.match);
+      const { blobs } = await store.list({ prefix: "c/" + mk + "/" });
+      const items = (await Promise.all(blobs.map((b) => store.get(b.key, { type: "json" })))).filter(Boolean);
+      items.sort((x, y) => (x.ts || 0) - (y.ts || 0));
+      return json({ ok: true, cards: items });
+    }
+    if (op === "savecard") {
+      const c = body.card || {};
+      const id = str(c.id, 40).replace(/[^a-zA-Z0-9_-]/g, "");
+      const img = String(c.img || "");
+      if (!id || !/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(img) || img.length > 200000) return json({ ok: false, error: "bad card" }, 400);
+      const type = ["serve","return","kitchen","third","attack"].includes(c.type) ? c.type : "serve";
+      const mk = mkey(c.match);
+      const card = { id, match: mk === "general" ? "" : mk, type, name: str(c.name, 60) || "Card", img, ts: now };
+      await store.setJSON("c/" + mk + "/" + id, card);
+      return json({ ok: true, card });
+    }
+    if (op === "deletecard") {
+      const id = str(body.id, 40).replace(/[^a-zA-Z0-9_-]/g, "");
+      if (id) await store.delete("c/" + mkey(body.match) + "/" + id);
       return json({ ok: true });
     }
     return json({ ok: false, error: "unknown op" }, 400);
