@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ella: Serve and Return Cheat Card</title>
+<title>PB Diagrams</title>
 <meta name="claude:search" content="A phone-friendly pickleball cheat card for between matches. Two tabs, Serve and Return, with a tappable court diagram and short cues for where to serve and where to return. Dark, high-contrast, large text. Also called a game plan card or reminder card.">
 <style>
 :root{--bg:#0b1220;--card:#141d33;--ink:#f4f7ff;--mute:#9db0d6;--lime:#c6ff3d;--red:#ff5c6c;--line:#2b3a5e}
@@ -49,7 +49,7 @@ h1{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute
 .warn span{color:var(--red)}
 .court svg{touch-action:pan-y}
 .hint{font-size:14px;color:var(--mute);margin:8px 2px 0;font-weight:700}
-.acts{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin-top:8px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .act{padding:14px 0;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:800}
 </style>
 <div class="chips" id="chips">
@@ -79,7 +79,6 @@ h1{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute
 </svg>
 </div>
 <div class="acts">
-  <button class="act" id="copy">COPY POSITIONS</button>
   <button class="act" id="undo">UNDO</button>
   <button class="act" id="reset">RESET</button>
 </div>
@@ -154,6 +153,7 @@ h1{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute
     var up=function(ev){if(on&&snap()!==before){hist.push(before);if(hist.length>50)hist.shift();}var t=on&&!moved&&tap&&ev.type==='pointerup';on=false;if(t)tap();};node.addEventListener('pointerup',up);node.addEventListener('pointercancel',up);}
   var lg=document.getElementById('lines'),LC={deep:'#c6ff3d',wide:'#5cc8ff',mid:'#ffb347',body:'#ff7ad9'};
   function drawLines(){lg.innerHTML='';servers.forEach(function(sv,si){if(!sv.on)return;var bx=boxes[1-si],t=null;
+    if(sel==='body'&&bodyRefs[1-si]){var br=bodyRefs[1-si],rr=bx.r;br.d.x=clamp(rr.x+(sv.x-rr.x)*(br.d.y-rr.y)/((sv.y-rr.y)||1),bx.x0,bx.x1);br.lay();}
     if(sel==='deep'){lg.appendChild(E('polygon',{points:sv.x+','+(sv.y-13)+' '+bx.x0+','+TB+' '+bx.x1+','+TB,fill:LC.deep,'fill-opacity':.22,stroke:LC.deep,'stroke-width':3,'stroke-linejoin':'round','stroke-dasharray':'10 7'}));return;}
     bx.d.forEach(function(d){if(d.k===sel)t={x:d.x,y:d.y};});
     if(!t)return;var dx=t.x-sv.x,dy=t.y-sv.y,len=Math.sqrt(dx*dx+dy*dy)||1,tr=sel==='body'?14:20;
@@ -166,14 +166,14 @@ h1{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute
   function disc(label,fill,r,fs){var gr=E('g',{});gr.appendChild(E('circle',{r:r+10,fill:'transparent'}));
     var c=E('circle',{r:r,fill:fill,stroke:'#0b1220','stroke-width':2});gr.appendChild(c);
     var t=E('text',{'text-anchor':'middle','font-weight':900,'font-size':fs,fill:'#0b1220',dy:'.35em'});t.textContent=label;t.style.pointerEvents='none';gr.appendChild(t);g.appendChild(gr);return{g:gr,c:c};}
-  var bg=[[],[]];
+  var bg=[[],[]],bodyRefs=[];
   function paintBoxes(){bg.forEach(function(arr,bi){var on=servers[1-bi].on;arr.forEach(function(e){e.style.opacity=on?1:.28});bands[bi].style.opacity=on?1:.28;});}
-  function render(){g.innerHTML='';refs=[];bg=[[],[]];
+  function render(){g.innerHTML='';refs=[];bg=[[],[]];bodyRefs=[];
     boxes.forEach(function(bx,bi){var bodyD=null,bodyLay=null;
       bx.d.forEach(function(d){var o=disc(d.n,d.c,11,13),reg=d.k!=='body',ell=null;
         if(reg){ell=E('ellipse',{rx:RX,ry:RY,fill:d.c,'fill-opacity':.2,stroke:d.c,'stroke-width':2,'stroke-dasharray':'6 5'});o.g.insertBefore(ell,o.g.firstChild);}
         refs.push({c:o.c,k:d.k,e:ell});bg[bi].push(o.g);
-        function lay(){o.g.setAttribute('transform','translate('+d.x+' '+d.y+')');}lay();if(d.k==='body'){bodyD=d;bodyLay=lay;}
+        function lay(){o.g.setAttribute('transform','translate('+d.x+' '+d.y+')');}lay();if(d.k==='body'){bodyD=d;bodyLay=lay;bodyRefs[bi]={d:d,lay:lay};}
         drag(o.g,function(){choose(d.k);},function(q){d.x=reg?clamp(q.x,bx.x0+RX,bx.x1-RX):clamp(q.x,bx.x0,bx.x1);d.y=reg?clamp(q.y,TB+RY,TK-RY):clamp(q.y,TB,TK);lay();drawLines();});});
       var ro=disc('R','#ffffff',9,10);bg[bi].push(ro.g);
       var rc=E('circle',{fill:'#ffffff','fill-opacity':.06,stroke:'#ffffff','stroke-width':2,'stroke-dasharray':'3 6',opacity:.8});rc.style.pointerEvents='none';ro.g.insertBefore(rc,ro.g.firstChild);
@@ -196,14 +196,6 @@ h1{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute
   document.getElementById('undo').onclick=undo;
   document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'){e.preventDefault();undo();}});
   document.getElementById('reset').onclick=function(){hist.push(snap());var k=sel;init();sel=k;render();};
-  document.getElementById('copy').onclick=function(){
-    function pt(bx,x,y){return '('+((bx.l?x-bx.x0:bx.x1-x)/FT).toFixed(1)+', '+((y-TB)/FT).toFixed(1)+')';}
-    var L=['Feet: (from sideline, in from baseline). Deep = last 4 ft.'];
-    boxes.forEach(function(bx){L.push(bx.n+': '+bx.d.map(function(d){return d.n+' '+pt(bx,d.x,d.y)}).join('  ')+'  R '+pt(bx,bx.r.x,bx.r.y)+' reach '+bx.r.rad.toFixed(1)+' ft');});
-    L.push('S: '+servers.map(function(sv){return sv.n+' ('+((sv.x0<XC?XC-sv.x:sv.x-XC)/FT).toFixed(1)+' from center, '+((sv.y-SB)/FT).toFixed(1)+' behind)'}).join('  '));
-    var b=document.getElementById('copy'),txt=L.join('\n');
-    try{navigator.clipboard.writeText(txt).then(function(){b.textContent='COPIED. PASTE IN CHAT'},function(){b.textContent='COPY FAILED'})}catch(e){b.textContent='COPY FAILED'}
-    setTimeout(function(){b.textContent='COPY POSITIONS'},2500);};
   init();render();
 
   var gd=document.getElementById('g-do'),gn=document.getElementById('g-dont'),ad=document.getElementById('a-do'),an=document.getElementById('a-dont'),ax=document.getElementById('a-x'),rh=document.getElementById('r-h'),rp=document.getElementById('r-p'),rc=document.getElementById('r-cue');
