@@ -81,5 +81,5 @@ export function makeHandler(getStoreFn) {
   };
 }
 
-const handler = makeHandler(() => getStore("pb-matches"));
+const handler = makeHandler(() => getStore({ name: "pb-matches", consistency: "strong" }));
 export default async (req, ctx) => handler(req, ctx);
