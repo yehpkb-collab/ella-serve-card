@@ -72,6 +72,15 @@ export function makeHandler(getStoreFn) {
       await store.setJSON("m/" + m.id, m);
       return json({ ok: true, match: m });
     }
+    if (op === "getnotes") {
+      const n = await store.get("notes", { type: "json" });
+      return json({ ok: true, text: (n && n.text) || "" });
+    }
+    if (op === "setnotes") {
+      const text = String(body.text == null ? "" : body.text).replace(/\r/g, "").replace(/[\u0000-\u0009\u000b-\u001f]/g, " ").trim().slice(0, 2000);
+      await store.setJSON("notes", { text, updatedAt: now });
+      return json({ ok: true });
+    }
     if (op === "delete") {
       const id = str(body.id, 40).replace(/[^a-zA-Z0-9_-]/g, "");
       if (id) await store.delete("m/" + id);
