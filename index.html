@@ -119,7 +119,8 @@ h1{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute
   <button class="chip" data-k="3" aria-pressed="false">4 BODY</button>
 </div>
 <div class="court" style="position:relative">
-<button id="snap" style="position:absolute;bottom:8px;right:8px;z-index:2;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:800">SNAP</button>
+<button id="reset" style="position:absolute;bottom:8px;left:8px;z-index:2;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);line-height:0" aria-label="Reset"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+<button id="snap" style="position:absolute;bottom:8px;right:8px;z-index:2;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);line-height:0" aria-label="Snap a card"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
 <svg viewBox="0 -44 340 432" aria-label="Whole court to scale: 20 ft by 44 ft">
   <rect x="50" y="-52" width="240" height="86" fill="#0b1a2e" stroke="#2b3a5e" stroke-width="1.5" stroke-dasharray="4 4"/>
   <rect x="50" y="34" width="240" height="288" rx="4" fill="#0f3a2c" stroke="#3b7a62" stroke-width="2"/>
@@ -140,7 +141,6 @@ h1{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute
 </svg>
 </div>
 <div class="acts" id="acts">
-  <button class="act" id="reset">RESET</button>
   <button class="act" id="cardsbtn">CARDS</button>
   <button class="act" id="msave" hidden>SAVE LAYOUT</button>
 </div>
@@ -163,7 +163,8 @@ h1{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute
   <button class="chip" data-k="2" aria-pressed="false">3 DOWN LINE</button>
 </div>
 <div class="court" style="position:relative">
-<button id="snapR" style="position:absolute;bottom:8px;right:8px;z-index:2;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:800">SNAP</button>
+<button id="resetR" style="position:absolute;bottom:8px;left:8px;z-index:2;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);line-height:0" aria-label="Reset"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+<button id="snapR" style="position:absolute;bottom:8px;right:8px;z-index:2;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);line-height:0" aria-label="Snap a card"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
 <svg id="rsvg" viewBox="0 -44 340 476" aria-label="Return of serve, whole court">
   <rect x="90" y="20" width="160" height="352" rx="3" fill="#0f3a2c" stroke="#3b7a62" stroke-width="2"/>
   <rect x="90" y="140" width="160" height="56" fill="#14513c" stroke="#3b7a62" stroke-width="2"/>
@@ -171,15 +172,14 @@ h1{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute
   <line x1="170" y1="20" x2="170" y2="140" stroke="#3b7a62" stroke-width="3"/>
   <line x1="170" y1="252" x2="170" y2="372" stroke="#3b7a62" stroke-width="3"/>
   <line x1="82" y1="196" x2="258" y2="196" stroke="#fff" stroke-width="4"/>
-  <text x="10" y="70" fill="#9fd9bf" font-size="11" font-weight="800">THEM</text>
-  <text x="10" y="330" fill="#9fd9bf" font-size="11" font-weight="800">YOU</text>
+  <text x="10" y="70" fill="#9fd9bf" font-size="14" font-weight="800">THEM</text>
+  <text x="10" y="330" fill="#9fd9bf" font-size="14" font-weight="800">YOU</text>
   <defs><marker id="rarw" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
   <g id="rlines" style="pointer-events:none"></g>
   <g id="rtargets"></g>
 </svg>
 </div>
 <div class="acts" id="actsR">
-  <button class="act" id="resetR">RESET</button>
   <button class="act" id="cardsbtnR">CARDS</button>
 </div>
 <div class="cue" id="rcue" hidden><h2 id="rcue-h"></h2><p id="rcue-p"></p></div>
@@ -216,7 +216,7 @@ h1{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute
 (function(){
   var CUES={deep:['DEEP','Anywhere in the last 4 ft. Show it early so they expect it.'],wide:['WIDE','Soft and wide. Stays low. Makes the stack-crosser run.'],mid:['MIDDLE','Soft, once they lean outside.'],body:['BODY','Jam them. No room to set up.']};
   var KIND=['deep','wide','mid','body'];
-  var NS='http://www.w3.org/2000/svg',svg=document.querySelector('#p-serve svg'),g=document.getElementById('targets'),bands=[document.getElementById('band0'),document.getElementById('band1')];
+  var NS='http://www.w3.org/2000/svg',svg=document.querySelector('#p-serve .court > svg'),g=document.getElementById('targets'),bands=[document.getElementById('band0'),document.getElementById('band1')];
   var RX=20,RY=32,FT=12,XC=170,TB=34,TK=214,SB=322,boxes,servers,sel;
   function init(){boxes=[
     {n:'DEUCE',x0:50,x1:170,l:true,r:{x:81,y:12,rad:4},d:[{k:'wide',n:2,x:74,y:150,c:'#5cc8ff'},{k:'mid',n:3,x:146,y:150,c:'#ffb347'},{k:'body',n:4,x:81,y:48,c:'#ff7ad9'}]},
@@ -253,7 +253,7 @@ h1{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute
   function disc(label,fill,r,fs){var gr=E('g',{});gr.appendChild(E('circle',{r:r+13,fill:'transparent'}));
     var c=E('circle',{r:r,fill:fill,stroke:'#0b1220','stroke-width':2});gr.appendChild(c);
     var t=E('text',{'text-anchor':'middle','font-weight':900,'font-size':fs,fill:'#0b1220',dy:'.35em'});t.textContent=label;t.style.pointerEvents='none';gr.appendChild(t);g.appendChild(gr);return{g:gr,c:c};}
-  function person(o,fill,r,up){var sg=up?-1:1,rx=r+6,ry=r-2,B=E('g',{}),F=E('g',{});B.style.pointerEvents='none';F.style.pointerEvents='none';var sh=[['ellipse',{rx:rx,ry:ry}],['circle',{cx:-7,cy:sg*(r-3),r:5}],['circle',{cx:7,cy:sg*(r-3),r:5}]];sh.forEach(function(s){var a=E(s[0],s[1]);a.setAttribute('fill','#0b1220');a.setAttribute('stroke','#0b1220');a.setAttribute('stroke-width',2.5);B.appendChild(a);var b=E(s[0],s[1]);b.setAttribute('fill',fill);F.appendChild(b);});o.g.replaceChild(F,o.c);o.g.insertBefore(B,F);o.c=F.firstChild;return o;}
+  function person(o,fill,r,up){var sg=up?-1:1,rx=r+6,ry=r-2,B=E('g',{transform:'scale(1.35)'}),F=E('g',{transform:'scale(1.35)'}),hc=o.g.firstChild,tx=o.g.querySelector('text');hc.setAttribute('r',+hc.getAttribute('r')*1.35);if(tx)tx.setAttribute('font-size',+tx.getAttribute('font-size')*1.3);B.style.pointerEvents='none';F.style.pointerEvents='none';var sh=[['ellipse',{rx:rx,ry:ry}],['circle',{cx:-7,cy:sg*(r-3),r:5}],['circle',{cx:7,cy:sg*(r-3),r:5}]];sh.forEach(function(s){var a=E(s[0],s[1]);a.setAttribute('fill','#0b1220');a.setAttribute('stroke','#0b1220');a.setAttribute('stroke-width',2.5);B.appendChild(a);var b=E(s[0],s[1]);b.setAttribute('fill',fill);F.appendChild(b);});o.g.replaceChild(F,o.c);o.g.insertBefore(B,F);o.c=F.firstChild;return o;}
 
   var HW={},bg=[[],[]],bodyRefs=[],rlFns=[],slFns=[],JAM=9,meta=null;
   function tag(bi){var a=fn(meta.left).toLowerCase(),c=fn(meta.right).toLowerCase(),n=1;while(n<3&&n<Math.max(a.length,c.length)&&a.slice(0,n)===c.slice(0,n))n++;var w=bi===0?a:c;return (w.slice(0,n)||'R').replace(/^./,function(x){return x.toUpperCase()});}
@@ -276,11 +276,11 @@ h1{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute
       var hd=E('circle',{r:8,fill:'#ffffff',stroke:'#0b1a2e','stroke-width':2});hd.style.cursor='ew-resize';
       var hl=E('text',{'font-size':10,'font-weight':800,fill:'#ffffff',dy:'.35em','text-anchor':'middle'});hl.style.pointerEvents='none';
       ro.g.appendChild(hd);ro.g.appendChild(hl);
-      var nm=E('text',{'font-size':10,'font-weight':800,fill:'#ffffff','text-anchor':'middle',y:-16});nm.style.pointerEvents='none';
-      var fg=E('g',{});fg.style.pointerEvents='none';fg.appendChild(E('circle',{r:8,fill:'#ffb347',stroke:'#0b1220','stroke-width':1.5}));var ft2=E('text',{'font-size':8,'font-weight':900,fill:'#0b1220','text-anchor':'middle',dy:'.35em'});ft2.textContent='FH';fg.appendChild(ft2);
+      var nm=E('text',{'font-size':13,'font-weight':800,fill:'#ffffff','text-anchor':'middle',y:-26});nm.style.pointerEvents='none';
+      var fg=E('g',{});fg.style.pointerEvents='none';fg.appendChild(E('circle',{r:11,fill:'#ffb347',stroke:'#0b1220','stroke-width':1.5}));var ft2=E('text',{'font-size':11,'font-weight':900,fill:'#0b1220','text-anchor':'middle',dy:'.35em'});ft2.textContent='FH';fg.appendChild(ft2);
       ro.g.appendChild(nm);ro.g.appendChild(fg);
       var rt=ro.g.querySelector('text');
-      function lab(){var pl=meta&&(bi===0?meta.left:meta.right);var tg=meta?tag(bi):'R';rt.textContent=tg;rt.setAttribute('font-size',tg.length>2?7:tg.length>1?9:11);nm.textContent=pl&&pl.name?pl.name.split(' ')[0].slice(0,9):'';fg.style.display=pl?'':'none';if(pl)fg.setAttribute('transform','translate('+(pl.hand==='L'?24:-24)+' 0)');}
+      function lab(){var pl=meta&&(bi===0?meta.left:meta.right);var tg=meta?tag(bi):'R';rt.textContent=tg;rt.setAttribute('font-size',tg.length>2?9:tg.length>1?12:14);nm.textContent=pl&&pl.name?pl.name.split(' ')[0].slice(0,9):'';fg.style.display=pl?'':'none';if(pl)fg.setAttribute('transform','translate('+(pl.hand==='L'?34:-34)+' 0)');}
       function rl(){lab();ro.g.setAttribute('transform','translate('+bx.r.x+' '+ry(bx)+')');var R=bx.r.rad*FT;rc.setAttribute('r',R);hd.setAttribute('cx',R);hd.setAttribute('cy',0);hl.setAttribute('x',R);hl.setAttribute('y',-16);hl.textContent='';}rl();rlFns.push(rl);
       drag(ro.g,function(){},function(q){var ox=bx.r.x;bx.r.x=clamp(q.x,bx.x0,bx.x1);bx.r.y=clamp(q.y-(sel==='body'?JAM:0),TB-66,TB);rl();if(bodyD){if(sel==='body')onLine(bi);bodyLay();}drawLines();},function(){if(!servers[1-bi].on){servers.forEach(function(s,k){s.on=(k===1-bi)});slFns.forEach(function(f){f()});syncSides();drawLines();}});
       drag(hd,function(){},function(q){bx.r.rad=clamp(Math.sqrt((q.x-bx.r.x)*(q.x-bx.r.x)+(q.y-ry(bx))*(q.y-ry(bx)))/FT,1.5,10);rl();});});
@@ -420,7 +420,7 @@ h1{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute
     var up=function(ev){var t=on&&!mv&&ev.type==='pointerup';on=false;if(t&&tap)tap();};node.addEventListener('pointerup',up);node.addEventListener('pointercancel',up);}
   function disc(label,fill,r,fs,tc){var gr=E('g',{});gr.appendChild(E('circle',{r:r+12,fill:'transparent'}));var c=E('circle',{r:r,fill:fill,stroke:'#0b1220','stroke-width':2});gr.appendChild(c);
     var t=E('text',{'text-anchor':'middle','font-weight':900,'font-size':fs,fill:tc||'#0b1220',dy:'.35em'});t.textContent=label;t.style.pointerEvents='none';gr.appendChild(t);tg.appendChild(gr);return{g:gr,c:c};}
-  function person(o,fill,r,up){var sg=up?-1:1,rx=r+6,ry=r-2,B=E('g',{}),F=E('g',{});B.style.pointerEvents='none';F.style.pointerEvents='none';var sh=[['ellipse',{rx:rx,ry:ry}],['circle',{cx:-7,cy:sg*(r-3),r:5}],['circle',{cx:7,cy:sg*(r-3),r:5}]];sh.forEach(function(s){var a=E(s[0],s[1]);a.setAttribute('fill','#0b1220');a.setAttribute('stroke','#0b1220');a.setAttribute('stroke-width',2.5);B.appendChild(a);var b=E(s[0],s[1]);b.setAttribute('fill',fill);F.appendChild(b);});o.g.replaceChild(F,o.c);o.g.insertBefore(B,F);o.c=F.firstChild;return o;}
+  function person(o,fill,r,up){var sg=up?-1:1,rx=r+6,ry=r-2,B=E('g',{transform:'scale(1.35)'}),F=E('g',{transform:'scale(1.35)'}),hc=o.g.firstChild,tx=o.g.querySelector('text');hc.setAttribute('r',+hc.getAttribute('r')*1.35);if(tx)tx.setAttribute('font-size',+tx.getAttribute('font-size')*1.3);B.style.pointerEvents='none';F.style.pointerEvents='none';var sh=[['ellipse',{rx:rx,ry:ry}],['circle',{cx:-7,cy:sg*(r-3),r:5}],['circle',{cx:7,cy:sg*(r-3),r:5}]];sh.forEach(function(s){var a=E(s[0],s[1]);a.setAttribute('fill','#0b1220');a.setAttribute('stroke','#0b1220');a.setAttribute('stroke-width',2.5);B.appendChild(a);var b=E(s[0],s[1]);b.setAttribute('fill',fill);F.appendChild(b);});o.g.replaceChild(F,o.c);o.g.insertBefore(B,F);o.c=F.firstChild;return o;}
 
   var A={};
   function flip(){st.flip=!st.flip;['S','SP','R','RP'].forEach(function(k){st[k].x=340-st[k].x});st.T.forEach(function(q){q.x=340-q.x});lay();}
@@ -466,12 +466,12 @@ h1{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute
     var n=cfg.chipN||cfg.targets.length;
     sec.innerHTML='<div class="chips" style="grid-template-columns:repeat('+n+',1fr)">'+cfg.targets.slice(0,n).map(function(t,i){return '<button class="chip" data-k="'+i+'" aria-pressed="false"'+(n>4?' style="font-size:12px"':'')+'>'+(i+1)+' '+cfg.names[i].toUpperCase()+'</button>';}).join('')+'</div>'
      +(cfg.multi?'<div class="chips x2" hidden style="grid-template-columns:1fr"><button class="chip" aria-pressed="false">+ 2ND LOB</button></div>':'')+(cfg.styles?'<div class="chips sty" hidden style="grid-template-columns:repeat(3,1fr)"><button class="chip" data-s="drop" aria-pressed="false">DROP</button><button class="chip" data-s="drip" aria-pressed="false">DRIP</button><button class="chip" data-s="drive" aria-pressed="false">DRIVE</button></div>':'')
-     +'<div class="court" style="position:relative"><button class="snapx" style="position:absolute;bottom:8px;right:8px;z-index:2;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:800">SNAP</button>'
+     +'<div class="court" style="position:relative"><button class="rs" style="position:absolute;bottom:8px;left:8px;'+'z-index:2;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);line-height:0'+'" aria-label="Reset">'+'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>'+'</button><button class="snapx" style="position:absolute;bottom:8px;right:8px;z-index:2;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);line-height:0" aria-label="Snap a card"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></button>'
      +'<svg viewBox="'+cfg.vb+'" aria-label="'+cfg.label+'"><defs><marker id="m'+T+'" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>'+cfg.court+'<g class="ln" style="pointer-events:none"></g><g class="dc"></g></svg></div>'
-     +'<div class="acts" style="grid-template-columns:repeat(2,1fr)"><button class="act rs">RESET</button><button class="act cbtn">CARDS</button></div>'
+     +'<div class="acts" style="grid-template-columns:1fr"><button class="act cbtn">CARDS</button></div>'
      +'<div class="cue" hidden><h2></h2><p></p></div><div class="hint">'+cfg.hint+'</div>';
     var tn=document.getElementById('tn');tn.parentNode.insertBefore(sec,tn);
-    var svg=sec.querySelector('svg'),lg=sec.querySelector('.ln'),dc=sec.querySelector('.dc');
+    var svg=sec.querySelector('.court > svg'),lg=sec.querySelector('.ln'),dc=sec.querySelector('.dc');
     function toSvg(ev){var pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse());}
     function drag(node,start,move,tap){node.style.touchAction='none';var on=false,mv=false,sx=0,sy=0;
       node.addEventListener('pointerdown',function(ev){on=true;mv=false;sx=ev.clientX;sy=ev.clientY;try{node.setPointerCapture(ev.pointerId)}catch(e){}ev.preventDefault();ev.stopPropagation();if(start)start();});
@@ -479,7 +479,7 @@ h1{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute
       var up=function(ev){var t=on&&!mv&&ev.type==='pointerup';on=false;if(t&&tap)tap();};node.addEventListener('pointerup',up);node.addEventListener('pointercancel',up);}
     function disc(label,fill,r,fs){var gr=E('g',{});gr.appendChild(E('circle',{r:r+12,fill:'transparent'}));var c=E('circle',{r:r,fill:fill,stroke:'#0b1220','stroke-width':2});gr.appendChild(c);
       var t=E('text',{'text-anchor':'middle','font-weight':900,'font-size':fs,fill:'#0b1220',dy:'.35em'});t.textContent=label;t.style.pointerEvents='none';gr.appendChild(t);dc.appendChild(gr);return{g:gr,c:c};}
-  function person(o,fill,r,up){var sg=up?-1:1,rx=r+6,ry=r-2,B=E('g',{}),F=E('g',{});B.style.pointerEvents='none';F.style.pointerEvents='none';var sh=[['ellipse',{rx:rx,ry:ry}],['circle',{cx:-7,cy:sg*(r-3),r:5}],['circle',{cx:7,cy:sg*(r-3),r:5}]];sh.forEach(function(s){var a=E(s[0],s[1]);a.setAttribute('fill','#0b1220');a.setAttribute('stroke','#0b1220');a.setAttribute('stroke-width',2.5);B.appendChild(a);var b=E(s[0],s[1]);b.setAttribute('fill',fill);F.appendChild(b);});o.g.replaceChild(F,o.c);o.g.insertBefore(B,F);o.c=F.firstChild;return o;}
+  function person(o,fill,r,up){var sg=up?-1:1,rx=r+6,ry=r-2,B=E('g',{transform:'scale(1.35)'}),F=E('g',{transform:'scale(1.35)'}),hc=o.g.firstChild,tx=o.g.querySelector('text');hc.setAttribute('r',+hc.getAttribute('r')*1.35);if(tx)tx.setAttribute('font-size',+tx.getAttribute('font-size')*1.3);B.style.pointerEvents='none';F.style.pointerEvents='none';var sh=[['ellipse',{rx:rx,ry:ry}],['circle',{cx:-7,cy:sg*(r-3),r:5}],['circle',{cx:7,cy:sg*(r-3),r:5}]];sh.forEach(function(s){var a=E(s[0],s[1]);a.setAttribute('fill','#0b1220');a.setAttribute('stroke','#0b1220');a.setAttribute('stroke-width',2.5);B.appendChild(a);var b=E(s[0],s[1]);b.setAttribute('fill',fill);F.appendChild(b);});o.g.replaceChild(F,o.c);o.g.insertBefore(B,F);o.c=F.firstChild;return o;}
 
     function init(){pl={};cfg.players.forEach(function(p){pl[p.k]={x:p.x,y:p.y};});tg=cfg.targets.map(function(t){return{x:t.x,y:t.y,s:'drop'};});}
     var chips=sec.querySelectorAll('.chips:not(.sty):not(.x2) .chip'),sty=sec.querySelector('.sty'),cue=sec.querySelector('.cue');
@@ -518,7 +518,7 @@ h1{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute
     window.PBX[T]={svg:svg,name:tname};
   }
   var G='#3b7a62',Wt='#fff';
-  var LBL=function(t,x,y){return '<text x="'+x+'" y="'+y+'" fill="#9fd9bf" font-size="11" font-weight="800">'+t+'</text>';};
+  var LBL=function(t,x,y){return '<text x="'+x+'" y="'+y+'" fill="#9fd9bf" font-size="14" font-weight="800">'+t+'</text>';};
   var full='<rect x="90" y="20" width="160" height="352" fill="#0f3a2c" stroke="'+G+'" stroke-width="2"/><rect x="90" y="140" width="160" height="56" fill="#14513c" stroke="'+G+'" stroke-width="2"/><rect x="90" y="196" width="160" height="56" fill="#14513c" stroke="'+G+'" stroke-width="2"/><line x1="170" y1="20" x2="170" y2="140" stroke="'+G+'" stroke-width="3"/><line x1="170" y1="252" x2="170" y2="372" stroke="'+G+'" stroke-width="3"/><line x1="82" y1="196" x2="258" y2="196" stroke="'+Wt+'" stroke-width="4"/>'+LBL('THEM',10,70)+LBL('YOU',10,340);
   var key='<g font-size="13" font-weight="800"><text x="262" y="50" fill="#5cc8ff">DROP</text><text x="262" y="66" font-size="11" fill="#9fd9bf">high, soft</text><text x="262" y="96" fill="#ffb347">DRIP</text><text x="262" y="112" font-size="11" fill="#9fd9bf">flatter</text><text x="262" y="142" fill="#ff7ad9">DRIVE</text><text x="262" y="158" font-size="11" fill="#9fd9bf">nearly straight</text></g>';
   scene({type:'third',label:'Third shot, your team at the baseline',vb:'0 -44 360 476',court:full,base:'Third shot',styles:true,cx:170,from:'h',
